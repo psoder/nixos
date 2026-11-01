@@ -39,12 +39,12 @@
     options = "--delete-older-than 30d";
   };
 
-  services.journald.extraConfig = ''
-    Storage=persistent
-    SystemMaxUse=2G
-    MaxRetentionSec=1month
-    Compress=yes
-  '';
+  services.journald.settings.Journal = {
+    Storage = "persistent";
+    SystemMaxUse = "2G";
+    MaxRetentionSec = "1month";
+    Compress = "yes";
+  };
 
   users = {
     users.psoder = {
