@@ -57,8 +57,15 @@
     depends = [ "/mnt/ssd0" ];
   };
 
-  fileSystems."/srv/data" = {
-    device = "/mnt/ssd0/data";
+  fileSystems."/opt" = {
+    device = "/mnt/ssd0/opt";
+    fsType = "none";
+    options = [ "bind" ];
+    depends = [ "/mnt/ssd0" ];
+  };
+
+  fileSystems."/srv" = {
+    device = "/mnt/ssd0/srv";
     fsType = "none";
     options = [ "bind" ];
     depends = [ "/mnt/ssd0" ];
@@ -68,7 +75,10 @@
     device = "/mnt/hdd0/media";
     fsType = "none";
     options = [ "bind" ];
-    depends = [ "/mnt/hdd0" ];
+    depends = [
+      "/srv"
+      "/mnt/hdd0"
+    ];
   };
 
   swapDevices = [ ];
