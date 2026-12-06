@@ -84,7 +84,11 @@
     openssh.enable = true;
     tailscale.enable = true;
     udev.extraRules = ''
-      ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTRS{serial}=="WFL1EC8L", RUN+="${pkgs.hdparm}/bin/hdparm -S 240 /dev/%k"
+      # Seagate 2TB HDD
+      ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*", ATTRS{serial}=="WFL1EC8L", RUN+="${pkgs.hdparm}/bin/hdparm -S 242 /dev/%k"
+
+      # Seagate 4TB HDD
+      ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*", ATTRS{serial}=="WW6BH4XC", RUN+="${pkgs.hdparm}/bin/hdparm -S 242 /dev/%k"
     '';
   };
 

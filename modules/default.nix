@@ -42,5 +42,6 @@
     zoxide
     fastfetch
     hdparm
+    smartmontools
   ];
 }

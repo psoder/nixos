@@ -39,15 +39,20 @@
     ];
   };
 
+  fileSystems."/mnt/ssd0" = {
+    device = "/dev/disk/by-uuid/3c9853fd-8088-4769-bb10-b7a3b1f0f7a6";
+    fsType = "ext4";
+    neededForBoot = true;
+  };
+
   fileSystems."/mnt/hdd0" = {
     device = "/dev/disk/by-uuid/04b98a25-ce79-4d1c-97ca-2c01236a320c";
     fsType = "ext4";
   };
 
-  fileSystems."/mnt/ssd0" = {
-    device = "/dev/disk/by-uuid/3c9853fd-8088-4769-bb10-b7a3b1f0f7a6";
+  fileSystems."/mnt/hdd1" = {
+    device = "/dev/disk/by-uuid/78c3ec9d-df24-4a55-aa09-5a6d4841f428";
     fsType = "ext4";
-    neededForBoot = true;
   };
 
   fileSystems."/var/lib" = {
@@ -72,12 +77,12 @@
   };
 
   fileSystems."/srv/media" = {
-    device = "/mnt/hdd0/media";
+    device = "/mnt/hdd1/media";
     fsType = "none";
     options = [ "bind" ];
     depends = [
       "/srv"
-      "/mnt/hdd0"
+      "/mnt/hdd1"
     ];
   };
 
