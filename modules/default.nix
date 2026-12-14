@@ -7,9 +7,12 @@
     programs/neovim.nix
   ];
 
-  programs = {
-    neovim.defaultEditor = true;
+  environment.sessionVariables = {
+    EDITOR = "nvim";
+    SOPS_AGE_KEY_FILE = "/var/lib/sops/age/keys.txt";
+  };
 
+  programs = {
     atuin = {
       enable = true;
       enableFishIntegration = true;
@@ -42,6 +45,9 @@
     zoxide
     fastfetch
     hdparm
+    tree
+    rclone
+    bun
     smartmontools
   ];
 }
