@@ -45,8 +45,8 @@
       s3_api = {
         s3_region = "garage";
         api_bind_addr = "[::]:3900";
-        root_domain = "cadastre.liodon.io";
-        public_endpoint = "https://cadastre.liodon.io";
+        root_domain = "s3.liodon.io";
+        public_endpoint = "https://s3.liodon.io";
       };
     };
   };
