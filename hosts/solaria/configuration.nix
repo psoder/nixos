@@ -13,6 +13,7 @@
     ../../modules/services/authelia.nix
     ../../modules/services/cadastre.nix
     ../../modules/services/caddy.nix
+    ../../modules/services/immich.nix
     ../../modules/services/jellyfin.nix
     ../../modules/services/qbittorrent.nix
     ../../modules/services/samba.nix
