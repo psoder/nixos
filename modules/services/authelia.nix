@@ -15,6 +15,12 @@
       "authelia/users/psoder/password" = {
         owner = "authelia";
       };
+      "authelia/users/xandikos/email" = {
+        owner = "authelia";
+      };
+      "authelia/users/xandikos/password" = {
+        owner = "authelia";
+      };
     };
 
     templates."authelia_users" = {
@@ -26,6 +32,11 @@
             email: ${config.sops.placeholder."authelia/users/psoder/email"}
             password: ${config.sops.placeholder."authelia/users/psoder/password"}
             groups: ["admins"]
+          # xandikos:
+          #   displayname: "Xandikos"
+          #   email: ${config.sops.placeholder."authelia/users/xandikos/email"}
+          #   password: ${config.sops.placeholder."authelia/users/xandikos/password"}
+          #   groups: ["xandikos"]
       '';
     };
   };
@@ -71,6 +82,13 @@
             policy = "bypass";
           }
           {
+            domain = "dav.psoder.net";
+            policy = "one_factor";
+            subject = [
+              "group:xandikos"
+            ];
+          }
+          {
             domain = "*.psoder.net";
             policy = "one_factor";
           }
@@ -83,7 +101,16 @@
 
       server = {
         endpoints = {
-          authz."forward-auth".implementation = "ForwardAuth";
+          authz = {
+            "forward-auth".implementation = "ForwardAuth";
+            "dav-basic" = {
+              implementation = "ForwardAuth";
+              authn_strategies = {
+                name = "HeaderAuthorization";
+                schemes = [ "Basic" ];
+              };
+            };
+          };
         };
       };
     };

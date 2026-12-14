@@ -30,7 +30,7 @@
       }
 
       forward_auth 127.0.0.1:9091 {
-      	uri /api/authz/forward-auth
+      	uri /api/authz/dav-basic
       	copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
       }
 
