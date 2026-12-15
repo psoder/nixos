@@ -17,7 +17,7 @@
     };
     secrets."liodon/cadastre/rpc_secret" = { };
     secrets.cadastre-default-credentials = {
-      sopsFile = ../../secrets/cadastre.env;
+      sopsFile = ../../../secrets/cadastre.env;
       format = "dotenv";
     };
   };

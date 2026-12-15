@@ -11,13 +11,13 @@
     ../../modules/default.nix
     ../../modules/backups.nix
     ../../modules/services/authelia.nix
-    ../../modules/services/cadastre.nix
     ../../modules/services/caddy.nix
     ../../modules/services/immich.nix
     ../../modules/services/jellyfin.nix
+    ../../modules/services/liodon/garage.nix
+    ../../modules/services/liodon/document-worker.nix
     ../../modules/services/qbittorrent.nix
     ../../modules/services/samba.nix
-    ../../modules/services/xandikos.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
